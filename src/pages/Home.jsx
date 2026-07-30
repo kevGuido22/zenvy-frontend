@@ -32,9 +32,9 @@ const Home = () => {
   }, []);
 
   return (
-    <div className="bg-gray-50 px-6 py-10">
+    <div className="bg-gray-50 ">
       {/* Header */}
-      <div className="max-w-6xl mx-auto mb-10">
+      <div className="mb-10">
         <h1 className="text-3xl font-bold text-gray-800">Explora lugares</h1>
         <p className="text-gray-500 mt-2">
           Encuentra y comparte experiencias increíbles
@@ -53,7 +53,7 @@ const Home = () => {
       )}
 
       {/* Grid */}
-      <div className="max-w-6xl mx-auto grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-6">
         {loading &&
           Array.from({ length: 8 }).map((_, i) => (
             <PlaceCardSkeleton key={i} />

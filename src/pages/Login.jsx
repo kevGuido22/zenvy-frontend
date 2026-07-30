@@ -23,7 +23,7 @@ const Login = () => {
   };
 
   return (
-    <div className="flex flex-1 items-center justify-center px-4">
+    <div className="flex flex-1 items-center justify-center px-4 mt-12">
       <div>
         <Toaster position="top-center" reverseOrder={false} />
       </div>
