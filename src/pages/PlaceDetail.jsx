@@ -51,7 +51,6 @@ const PlaceDetail = () => {
 
   const onSubmit = async (data) => {
     try {
-
       const reviewPromise = createReview({
         rating: data.rating,
         comment: data.comment,
@@ -64,13 +63,11 @@ const PlaceDetail = () => {
         error: (err) => err.response.data || "Error al publicar la reseña",
       });
 
-
-      const review = response.data
+      const review = response.data;
       const file = data.image?.[0];
 
-
       await uploadImage(review.id, file);
-      
+
       reset();
       setPreview(null);
 
@@ -115,12 +112,9 @@ const PlaceDetail = () => {
       <div className="max-w-4xl mx-auto">
         {/* Imagen */}
         <img
-          src={
-            place?.image ||
-            "https://www.google.com/imgres?q=puente&imgurl=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2F0%2F0a%2FGolden_Gate_Bridge_2021.jpg&imgrefurl=https%3A%2F%2Fes.wikipedia.org%2Fwiki%2FPuente_Golden_Gate&docid=boOwVv2szTfvTM&tbnid=isvQDsWELUuzCM&vet=12ahUKEwjit-m4suyTAxXYkYkEHcESNMsQnPAOegQIFhAB..i&w=4030&h=2852&hcb=2&ved=2ahUKEwjit-m4suyTAxXYkYkEHcESNMsQnPAOegQIFhAB"
-          }
+          src="https://viajerosblog.com/wp-content/uploads/2012/03/Isla-del-Coco-Costa-Rica.jpg"
           alt={place.name}
-          className="w-full h-64 object-cover rounded-2xl shadow-sm"
+          className="w-full h-[30rem] object-cover rounded-2xl shadow-sm"
         />
 
         {/* Info */}
@@ -142,11 +136,18 @@ const PlaceDetail = () => {
             {reviews.map((review) => (
               <div
                 key={review.id}
-                className="bg-white p-4 rounded-xl shadow-sm"
+                className="bg-white flex flex-col p-4 gap-1 rounded-xl shadow-sm"
               >
                 <span>{review.user.name}</span>
-                <p className="text-yellow-500">{"⭐".repeat(review.rating)}</p>
+                <p className="text-yellow-500"> {"⭐".repeat(review.rating)}</p>
 
+                <div>
+                  <img
+                    className="w-80 rounded-md"
+                    src={review.images[0]?.imageUrl}
+                    alt=""
+                  />
+                </div>
                 <p className="text-gray-700 mt-2">{review.comment}</p>
               </div>
             ))}
@@ -217,7 +218,7 @@ const PlaceDetail = () => {
               )}
               <p className="mb-1 text-sm text-gray-500">JPG, PNG, JPEG</p>
 
-              <span className="px-4 py-2 mt-2 text-white bg-indigo-600 rounded-lg hover:bg-indigo-700">
+              <span className="px-4 py-2 mt-2 text-white bg-zinc-800 rounded-lg hover:bg-zinc-900">
                 Seleccionar imagen
               </span>
 
