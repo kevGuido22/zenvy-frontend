@@ -1,13 +1,15 @@
 import axios from "axios";
 
+const apiUrl = import.meta.env.VITE_BASE_URL;
+
 export const axiosInstance = axios.create({
-  baseURL: "http://localhost:8080",
+  baseURL: apiUrl,
   timeout: 5000,
   withCredentials: true,
 });
 
 const refreshClient = axios.create({
-  baseURL: "http://localhost:8080",
+  baseURL: apiUrl,
   timeout: 5000,
   withCredentials: true,
 });
